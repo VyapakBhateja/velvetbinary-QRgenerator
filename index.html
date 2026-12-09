@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="A simple, beautiful QR code designer. Create, customize and export transparent PNG QR codes.">
+  <title>QR Studio — VelvetBinary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="VelvetBinary QR Studio home">
+      <span class="brand-mark">V</span>
+      <span>velvet<span class="brand-light">binary</span><span class="brand-divider">/</span><span class="brand-product">QR Studio</span></span>
+    </a>
+    <a class="github-link" href="https://github.com/VyapakBhateja/velvetbinary-QRgenerator" target="_blank" rel="noreferrer">
+      <span aria-hidden="true">↗</span> GitHub
+    </a>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <p class="eyebrow">A LITTLE TOOL FOR BIG IDEAS</p>
+      <h1>Your link.<br><span>Your QR.</span></h1>
+      <p class="intro-copy">Turn any link into a QR code that feels like yours. Make it simple, make it playful, make it yours.</p>
+    </section>
+
+    <div class="studio-grid">
+      <section class="editor-panel" aria-label="QR code settings">
+        <div class="panel-heading"><span class="step">01</span><div><h2>Start with the basics</h2><p>Where should your QR code take people?</p></div></div>
+        <label class="field-label" for="destination">Destination URL</label>
+        <div class="input-wrap"><span class="input-prefix">↗</span><input id="destination" type="url" placeholder="https://yourwebsite.com" autocomplete="url" spellcheck="false"></div>
+        <p class="field-error" id="url-error" role="alert"></p>
+        <label class="field-label" for="qr-name">Give it a name <span class="optional">OPTIONAL</span></label>
+        <input class="text-input" id="qr-name" type="text" maxlength="60" placeholder="My little corner of the internet">
+
+        <div class="section-rule"></div>
+        <div class="panel-heading compact"><span class="step">02</span><div><h2>Add a little character</h2><p>Choose a centre sticker</p></div></div>
+        <div class="sticker-grid" id="sticker-options" role="group" aria-label="Centre sticker">
+          <button class="sticker-option selected" type="button" data-sticker="none" aria-pressed="true"><span class="sticker-icon">Ø</span><span>None</span></button>
+          <button class="sticker-option" type="button" data-sticker="web" aria-pressed="false"><span class="sticker-icon">⌘</span><span>Web</span></button>
+          <button class="sticker-option" type="button" data-sticker="shop" aria-pressed="false"><span class="sticker-icon">♧</span><span>Shop</span></button>
+          <button class="sticker-option" type="button" data-sticker="social" aria-pressed="false"><span class="sticker-icon">◎</span><span>Social</span></button>
+          <button class="sticker-option" type="button" data-sticker="location" aria-pressed="false"><span class="sticker-icon">⌖</span><span>Place</span></button>
+        </div>
+        <div class="section-rule"></div>
+
+        <div class="panel-heading compact"><span class="step">03</span><div><h2>Make it yours</h2><p>Shape, corners and colour</p></div></div>
+        <div class="control-group">
+          <div class="control-title"><span>Module pattern</span><span class="hint">The little squares</span></div>
+          <div class="segmented" id="dot-options" role="group" aria-label="Module pattern">
+            <button type="button" data-dot="square" class="active" aria-pressed="true">Square</button>
+            <button type="button" data-dot="rounded" aria-pressed="false">Soft</button>
+            <button type="button" data-dot="dots" aria-pressed="false">Circle</button>
+          </div>
+          <p class="hint-note">Heart-shaped modules are planned for the custom renderer; they are not silently substituted here.</p>
+        </div>
+        <div class="control-group">
+          <div class="control-title"><span>Finder corners</span><span class="hint">The three markers</span></div>
+          <div class="segmented" id="corner-options" role="group" aria-label="Finder corner style">
+            <button type="button" data-corner="square" class="active" aria-pressed="true">Square</button>
+            <button type="button" data-corner="rounded" aria-pressed="false">Round</button>
+            <button type="button" data-corner="extra-rounded" aria-pressed="false">Circle</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <div class="control-title"><label for="qr-colour">QR colour</label><span class="hex-value" id="hex-value">#171717</span></div>
+          <div class="colour-row">
+            <div class="swatches" id="colour-swatches" role="group" aria-label="Preset QR colours">
+              <button class="swatch active" data-colour="#171717" style="--swatch:#171717" aria-label="Ink" aria-pressed="true"></button>
+              <button class="swatch" data-colour="#315C4B" style="--swatch:#315C4B" aria-label="Forest" aria-pressed="false"></button>
+              <button class="swatch" data-colour="#315E9E" style="--swatch:#315E9E" aria-label="Blue" aria-pressed="false"></button>
+              <button class="swatch" data-colour="#8055A5" style="--swatch:#8055A5" aria-label="Violet" aria-pressed="false"></button>
+              <button class="swatch" data-colour="#C05B3E" style="--swatch:#C05B3E" aria-label="Terracotta" aria-pressed="false"></button>
+            </div>
+            <label class="colour-picker-wrap" for="qr-colour" title="Choose custom colour"><span>＋</span><input id="qr-colour" type="color" value="#171717" aria-label="Custom QR colour"></label>
+          </div>
+        </div>
+        <div class="control-group sticker-size-group" id="sticker-size-group" hidden>
+          <div class="control-title"><label for="sticker-size">Sticker size</label><span id="sticker-size-value" class="hint">22%</span></div>
+          <input id="sticker-size" type="range" min="16" max="30" value="22">
+        </div>
+      </section>
+
+      <aside class="preview-column">
+        <section class="preview-card">
+          <div class="preview-top"><div><span class="preview-kicker">YOUR CREATION</span><h2>Looking good.</h2></div><span class="live-pill"><i></i> LIVE PREVIEW</span></div>
+          <div class="checkerboard">
+            <div class="qr-stage" id="qr-preview" aria-label="QR code preview">
+              <div class="empty-state" id="empty-state"><span class="empty-icon">⌗</span><strong>Your QR will appear here</strong><span>Enter a link to get started</span></div>
+            </div>
+          </div>
+          <div class="preview-caption"><span id="preview-name">Your QR code</span><span>TRANSPARENT BACKGROUND</span></div>
+        </section>
+        <section class="export-card">
+          <div class="export-heading"><div><span class="preview-kicker">READY WHEN YOU ARE</span><h2>Take it with you.</h2></div><span class="export-icon">↓</span></div>
+          <label class="field-label" for="export-size">Image resolution</label>
+          <select id="export-size" class="text-input">
+            <option value="100">100 × 100 px · Tiny</option>
+            <option value="500" selected>500 × 500 px · Standard</option>
+            <option value="1000">1,000 × 1,000 px · High quality</option>
+            <option value="2000">2,000 × 2,000 px · Print ready</option>
+          </select>
+          <button class="download-button" id="download-button" type="button" disabled><span>↓</span> Download transparent PNG</button>
+          <p class="export-note">PNG · Transparent background · Made in your browser</p>
+          <p class="field-error" id="export-error" role="alert"></p>
+        </section>
+      </aside>
+    </div>
+    <footer><span>Made with care by <strong>VelvetBinary</strong></span><span>Simple tools. Thoughtful details.</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.9.2/lib/qr-code-styling.js"></script>
+  <script src="js/validators.js"></script>
+  <script src="js/sticker-library.js"></script>
+  <script src="js/qr-generator.js"></script>
+  <script src="js/export-manager.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
